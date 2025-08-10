@@ -1,0 +1,107 @@
+.layout-default {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f8f9fa;
+
+  /* ===== HEADER ===== */
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    padding: 10px 20px;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    .layout-default__logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .menu {
+      ul {
+        list-style: none;
+        display: flex;
+        margin: 0;
+        padding: 0;
+
+        li {
+          margin: 0 10px;
+
+          a {
+            text-decoration: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background 0.3s ease, transform 0.2s ease;
+
+            &:hover {
+              background: rgba(255, 255, 255, 0.15);
+              transform: translateY(-2px);
+            }
+
+            &.active {
+              background: rgba(255, 255, 255, 0.25);
+            }
+          }
+        }
+      }
+    }
+
+    .layout-default__account {
+      a {
+        text-decoration: none;
+        color: #fff;
+        margin-left: 10px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        transition: background 0.3s ease;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.15);
+        }
+      }
+    }
+  }
+
+  /* ===== MAIN ===== */
+  &__main {
+    flex: 1;
+    padding: 20px;
+  }
+
+  /* ===== FOOTER ===== */
+  &__footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 0.9rem;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .menu {
+        ul {
+          flex-direction: column;
+          width: 100%;
+
+          li {
+            margin: 5px 0;
+          }
+        }
+      }
+
+      .layout-default__account {
+        margin-top: 10px;
+      }
+    }
+  }
+}
